@@ -17,7 +17,7 @@
      Человек поле не видит и не заполняет, бот заполняет. Сервер молча
      выбрасывает такие заявки. --}}
 <div style="position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
-    <label>Залиште це поле порожнім
+    <label>{{ __('Залиште це поле порожнім') }}
         <input type="text" name="website" value="" tabindex="-1" autocomplete="off">
     </label>
 </div>
@@ -43,7 +43,7 @@
         var field = form.querySelector('[name="cf-turnstile-response"]');
         if (!field || !field.value) {
             e.preventDefault();
-            alert('Перевірка безпеки ще виконується. Зачекайте секунду і натисніть кнопку ще раз.');
+            alert(@js(__('Перевірка безпеки ще виконується. Зачекайте секунду і натисніть кнопку ще раз.')));
         }
     });
 })();

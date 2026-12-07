@@ -43,6 +43,7 @@ php artisan test
 - Keep `.env`, SQLite databases, logs, uploaded files, and generated caches out of public repositories and archives. This project’s ignore rules exclude local runtime data.
 - Set `APP_DEBUG=false` and use a private production `.env` with a unique application key.
 - Configure both `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` for the production contact form.
+- To receive contact requests in Telegram, create a bot and set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the private `.env`; never commit either value. Requests are still stored in the admin inbox.
 - Confirm that published client logos, testimonials, photographs, and business information are approved for public use.
 
 The repository contains no production credentials or contact form submissions. The included seeder provides the site’s presentation content; review its assets and permissions before republishing the live website or its content.

@@ -1,67 +1,57 @@
-<section class="our-clients" id="clients">
-  <div class="head-clients container-fluid">
-    <div class="row">
-      <h2 class="col-sm-6 col-12">@lang('translate.sections.clients')</h2>
-    </div>
-  </div>
-  <div class="clients-list container">
-    <div class="row">
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="200">
-        <img src="/frontend/img/clients/roshen.png" alt="Рошен">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="400">
-        <img src="/frontend/img/clients/obolon.png" alt="Оболонь">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="600">
-        <img src="/frontend/img/clients/myronivsky.png" alt="Миронівський">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="800">
-        <img src="/frontend/img/clients/rud.png" alt="Рудь">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="1000">
-        <img src="/frontend/img/clients/tre-vedmedi.png" alt="Три ведмеді">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="1200">
-        <img src="/frontend/img/clients/allo.png" alt="Алло">
-      </div>
+@php
+    $showcaseSectors = [
+        'all' => __('Усі'),
+        'health' => __('Фармацевтика та медицина'),
+        'finance' => __('Банки та фінанси'),
+        'fmcg' => __('FMCG та ритейл'),
+        'industry' => __('Енергетика, агро та промисловість'),
+    ];
+@endphp
 
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-right" data-aos-duration="400">
-        <img src="/frontend/img/clients/farmak.png" alt="Фармак">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-right" data-aos-duration="600">
-        <img src="/frontend/img/clients/otpbank.png" alt="ОТП банк">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-right" data-aos-duration="800">
-        <img src="/frontend/img/clients/ukrtelecom.png" alt="Укртелеком">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-right" data-aos-duration="900">
-        <img src="/frontend/img/clients/novi-produlty.png" alt="Нові продукти">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-right" data-aos-duration="1200">
-        <img src="/frontend/img/clients/ukrland.png" alt="Укрленд">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-right" data-aos-duration="1400">
-        <img src="/frontend/img/clients/raiz.png" alt="Райз">
-      </div>
+<section class="section section--white showcase" id="clients" aria-labelledby="clients-title" data-showcase>
+    <div class="container">
+        <header class="showcase__head">
+            <div>
+                <p class="showcase__kicker">{{ __('Клієнти') }}</p>
+                <h2 class="showcase__title" id="clients-title">{{ __('Нам довіряють') }}</h2>
+            </div>
+            <div class="showcase__search" role="search">
+                <label class="visually-hidden" for="clients-search">{{ __('Пошук компанії') }}</label>
+                <input id="clients-search" class="showcase__input" type="search" placeholder="{{ __('Пошук компанії') }}" autocomplete="off" spellcheck="false" aria-controls="clients-grid" data-showcase-search>
+                <button type="button" class="showcase__clear" aria-label="{{ __('Очистити пошук') }}" data-showcase-clear hidden>&times;</button>
+            </div>
+        </header>
 
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="200">
-        <img src="/frontend/img/clients/krymskaya.png" alt="Кримська водочна компанія">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="400">
-        <img src="/frontend/img/clients/sgroup.png" alt="S group">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="600">
-        <img src="/frontend/img/clients/cottonclub.png" alt="Котон клуб">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="800">
-        <img src="/frontend/img/clients/tas.png" alt="ТАС">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="1000">
-        <img src="/frontend/img/clients/ugps.png" alt="ugps">
-      </div>
-      <div class="client-card col-lg-2 col-md-4 col-6" data-aos="zoom-in-left" data-aos-duration="1200">
-        <img src="/frontend/img/clients/metinvest.png" alt="Метінвест">
-      </div>
+        <div class="showcase__filters" role="group" aria-label="{{ __('Фільтр компаній за галуззю') }}">
+            @foreach ($showcaseSectors as $key => $label)
+                <button type="button" class="showcase__filter" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" data-showcase-filter="{{ $key }}">{{ $label }}<span class="showcase__count" data-showcase-count></span></button>
+            @endforeach
+        </div>
+        <p class="showcase__status" data-showcase-status aria-live="polite"></p>
+
+        <ul class="showcase__grid" id="clients-grid">
+            @foreach ($clients as [$name, $category])
+                @php $hasLogo = isset($clientLogos[$name]) && file_exists(public_path('frontend/img/clients/'.$clientLogos[$name])); @endphp
+                <li class="showcase__tile" data-showcase-tile data-category="{{ $category }}">
+                    <div class="showcase__mark">
+                        @if ($hasLogo)
+                            <img src="{{ asset('frontend/img/clients/'.$clientLogos[$name]) }}" alt="" loading="lazy">
+                        @else
+                            <span class="showcase__wordmark" data-match>{{ $name }}</span>
+                        @endif
+                    </div>
+                    <div class="showcase__meta">
+                        @if ($hasLogo)<span class="showcase__name" data-match>{{ $name }}</span>@endif
+                        <span class="showcase__sector">{{ $showcaseSectors[$category] }}</span>
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+
+        <div class="showcase__empty" data-showcase-empty hidden>
+            <p class="showcase__empty-title">{{ __('Нічого не знайдено') }}</p>
+            <p class="showcase__empty-text">{{ __('Спробуйте інший запит або оберіть іншу галузь.') }}</p>
+            <button type="button" class="showcase__reset" data-showcase-reset>{{ __('Показати всі компанії') }}</button>
+        </div>
     </div>
-  </div>
 </section>

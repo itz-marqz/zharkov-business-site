@@ -7,9 +7,9 @@
     </div>
     <div class="line nav">
       <ul class="nav-inline">
-        <li data-aos="zoom-in-left" data-aos-duration="1200"><a href="/corporate-trainings">Корпоративні тренінги</a></li>
-        <li data-aos="zoom-in-left" data-aos-duration="1400"><a href="/coaching">Коучинг</a></li>
-        <li data-aos="zoom-in-left" data-aos-duration="1600"><a href="/open-trainings">Відкриті тренінги</a></li>
+        <li data-aos="zoom-in-left" data-aos-duration="1200"><a href="/corporate-trainings">{{ __('Корпоративні тренінги') }}</a></li>
+        <li data-aos="zoom-in-left" data-aos-duration="1400"><a href="/coaching">{{ __('Коучинг') }}</a></li>
+        <li data-aos="zoom-in-left" data-aos-duration="1600"><a href="/open-trainings">{{ __('Відкриті тренінги') }}</a></li>
       </ul>
       <div class="messeges">
         <a href="javascript:void(0)" class="parent"><span class="icon"><img src="/frontend/img/icons/messages.png" alt="messages"></span></a>
@@ -22,25 +22,24 @@
         <li>
           <a href="javascript:void(0)"><span class="icon"><img src="/frontend/img/icons/bars.png" alt="bars"></span></a>
           <ul class="">
-            <li><a href="/corporate-trainings">Корпоративні тренінги</a></li>
-            <li><a href="/coaching">Коучинг</a></li>
-            <li><a href="/open-trainings">Відкриті тренінги</a></li>
-            <li><a href="/events">Заходи</a></li>
-            <li><a href="/cases">Кейси</a></li>
-            <li><a href="/reviews">Відгуки</a></li>
-            <li><a href="/counseling">Консультування</a></li>
-            <li><a href="/video">Відео</a></li>
-            <li><a href="/poleznoe">Корисне</a></li>
-            <li><a href="/contacts">Контакти</a></li>
+            <li><a href="/corporate-trainings">{{ __('Корпоративні тренінги') }}</a></li>
+            <li><a href="/coaching">{{ __('Коучинг') }}</a></li>
+            <li><a href="/open-trainings">{{ __('Відкриті тренінги') }}</a></li>
+            <li><a href="/events">{{ __('Заходи') }}</a></li>
+            <li><a href="/cases">{{ __('Кейси') }}</a></li>
+            <li><a href="/reviews">{{ __('Відгуки') }}</a></li>
+            <li><a href="/counseling">{{ __('Управлінське консультування') }}</a></li>
+            <li><a href="/articles">{{ __('Корисне') }}</a></li>
+            <li><a href="/contacts">{{ __('Контакти') }}</a></li>
           </ul>
         </li>
       </ul>
     </div>
     <div class="line line-md nav">
       <ul>
-        <li><a href="/business-coaching">Про мене</a></li>
-        <li><a href="/open-trainings">Відкриті тренінги</a></li>
-        <li><a href="/corporate-trainings">Корпоративні тренінги</a></li>
+        <li><a href="/about-me">{{ __('Про мене') }}</a></li>
+        <li><a href="/open-trainings">{{ __('Відкриті тренінги') }}</a></li>
+        <li><a href="/corporate-trainings">{{ __('Корпоративні тренінги') }}</a></li>
       </ul>
 
       <a href="mailto:{{$settings->email}}" class="service-el"><span class="icon"><img src="/frontend/img/icons/mail.png" alt=""></span><span class="title">{{$settings->email}}</span></a>

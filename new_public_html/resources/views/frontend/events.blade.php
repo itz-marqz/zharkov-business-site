@@ -4,9 +4,9 @@
 <div class="event-cover page-height">
   <ul class="breadchrumbs transparent">
     <li><a href="/"><img src="/frontend/img/icons/home-black.png" alt="home"></a></li>
-    <li>{{$page->name}}</li>
+    <li>{{$page->translated('name')}}</li>
   </ul>
-  <h1 style="text-align: center;">Заходи</h1>
+  <h1 style="text-align: center;">{{ __('Заходи') }}</h1>
   <div class="event-list container">
     @if(count($events) > 0)
     <div class="row">
@@ -27,10 +27,10 @@
             <div class="helper-text">
             @if(!empty($item['preview_body'])){!! $item['preview_body'] !!}@endif
             </div>
-            <a href="javascript:void(0)" class="more-btn" @if(strlen($item['body']) > 0) data-preview="true" data-preview-id="{{$item['id']}}" @endif>@lang('translate.read_more')</a>
+            <a href="javascript:void(0)" class="more-btn" @if(strlen($item['body']) > 0) data-preview="true" data-preview-id="{{$item['id']}}" @endif>{{ __('Детальніше') }}</a>
           </div>
         </div>
-        <button data-message="{{$item['name']}}"  data-toggle="modal" data-target="#sign_up">@lang('translate.sign_up')</button>
+        <button data-message="{{$item['name']}}"  data-toggle="modal" data-target="#sign_up">{{ __('Записатися') }}</button>
       </div>
       </div>
       <?
@@ -49,7 +49,7 @@
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">@lang('translate.your_contacts')</h5>
+        <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Ваші контактні дані') }}</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -60,12 +60,12 @@
             <input type="hidden" name="return_to" value="{{Request::url()}}">
             <div class="col-12">
                 <input type="hidden" name="message" value="">
-                <input type="text" name="name" class="app-form" placeholder="@lang('translate.feed_me.place_name')" autocomplete="off" required>
-                <input type="text" name="phone" class="app-form" placeholder="@lang('translate.feed_me.place_phone')" autocomplete="off" required>
-                <input type="email" name="email" class="app-form" placeholder="@lang('translate.feed_me.place_email')" autocomplete="off" required>
+                <input type="text" name="name" class="app-form" placeholder="{{ __('Ваше ім’я *') }}" autocomplete="off" required>
+                <input type="text" name="phone" class="app-form" placeholder="{{ __('Телефон *') }}" autocomplete="off" required>
+                <input type="email" name="email" class="app-form" placeholder="{{ __('Email *') }}" autocomplete="off" required>
             </div>
             @include('frontend.includes.turnstile')
-            <button type="submit" class="app-form">@lang('translate.sign_up')</button>
+            <button type="submit" class="app-form">{{ __('Записатися') }}</button>
         </form>
       </div>
     </div>

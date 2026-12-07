@@ -15,10 +15,11 @@
     };
 @endphp
 
-@section('title', 'Відео — Сергій Жарков')
+@section('title', __('Відео — Сергій Жарков'))
+@section('meta_description', __('Відео, виступи та практичні матеріали Сергія Жаркова про бізнес-тренінги, продажі, переговори й управління командами.'))
 @section('main')
 <section class="page-hero">
-    <div class="container"><span class="eyebrow">Медіа</span><h1>Відео</h1><p>Виступи, розмови та практичні матеріали.</p></div>
+    <div class="container"><span class="eyebrow">{{ __('Медіа') }}</span><h1>{{ __('Відео') }}</h1><p>{{ __('Виступи, розмови та практичні матеріали.') }}</p></div>
 </section>
 <section class="section pt-0">
     <div class="container">
@@ -31,7 +32,7 @@
                             @if ($embed)
                                 <div class="video-card__frame"><iframe src="{{ $embed }}" title="{{ $video->title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
                             @else
-                                <a class="video-card__fallback" href="{{ $video->youtube_url }}" target="_blank" rel="noopener noreferrer">Відкрити відео на YouTube ↗</a>
+                                <a class="video-card__fallback" href="{{ $video->youtube_url }}" target="_blank" rel="noopener noreferrer">{{ __('Відкрити відео на YouTube ↗') }}</a>
                             @endif
                             <div class="video-card__body"><h2>{{ $video->title }}</h2>@if (filled($video->description))<p>{{ $video->description }}</p>@endif</div>
                         </div>
@@ -40,7 +41,7 @@
             </div>
             <div class="mt-5">{{ $videos->links() }}</div>
         @else
-            <div class="empty-state"><h2>Відео скоро з’являться</h2><p>Розділ наповнюється матеріалами.</p></div>
+            <div class="empty-state"><h2>{{ __('Відео скоро з’являться') }}</h2><p>{{ __('Розділ наповнюється матеріалами.') }}</p></div>
         @endif
     </div>
 </section>

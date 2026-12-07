@@ -229,3 +229,13 @@ Business site of Serhii Zharkov (corporate trainings, open trainings, coaching, 
 ## Environment keys
 
 See `.env.example`. Relevant: `APP_URL`, `APP_LOCALE`, `APP_FALLBACK_LOCALE`, `DB_*`, `MAIL_*`, `FEEDBACK_NOTIFICATION_EMAIL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`. Deploy steps: Obsidian note `01-Projects/Zharkov-Business-Site/02_Production_Deploy_Checklist.md`.
+
+## Anti-Sterile UI Rule
+- Unslop removes only cheap AI cliches: stock purple gradients, pointless blur/glow, uniform SaaS card grids.
+- NEVER make UI boring or monotone as a side effect of cleanup.
+- NEVER silently remove 3D, Canvas, WebGL or complex interactive elements.
+- Major redesign or removal of such elements requires 2-3 concepts approved by the user first.
+
+## Verification First
+- Backend (Laravel): run `php artisan test` (PHPUnit) and keep it green before reporting done.
+- Frontend: verify with Playwright MCP at 1440px and 390px; zero console errors required.

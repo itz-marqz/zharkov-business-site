@@ -13,6 +13,17 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'services.telegram.bot_token' => null,
+            'services.telegram.chat_id' => null,
+            'services.feedback.notification_email' => null,
+        ]);
+    }
+
     /**
      * A basic test example.
      */
@@ -33,6 +44,7 @@ class ExampleTest extends TestCase
     public function test_admin_can_view_and_update_incoming_requests(): void
     {
         $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
         $request = FeedbackMessage::create([
             'name' => 'Admin Inbox Test',
             'phone' => '+380501234567',
@@ -58,6 +70,11 @@ class ExampleTest extends TestCase
         $this->get('/events')->assertOk()->assertSee('Upcoming event')->assertDontSee('Past event');
     }
 
+    public function test_video_page_is_not_linked_from_public_navigation(): void
+    {
+        $this->get('/')->assertOk()->assertDontSee('Відео')->assertDontSee('/video');
+    }
+
     public function test_contact_form_saves_valid_requests_when_turnstile_is_not_configured(): void
     {
         config(['services.turnstile.site_key' => null, 'services.turnstile.secret_key' => null]);
@@ -70,6 +87,39 @@ class ExampleTest extends TestCase
         ])->assertRedirect('/contacts')->assertSessionHas('success');
 
         $this->assertDatabaseHas('feedback_messages', ['email' => 'client@example.com', 'status' => 'new']);
+    }
+
+    public function test_contact_request_is_sent_to_configured_telegram_chat_and_saved(): void
+    {
+        config(['services.telegram.bot_token' => 'test-bot-token', 'services.telegram.chat_id' => '123456']);
+        Http::fake(['https://api.telegram.org/*' => Http::response(['ok' => true])]);
+
+        $this->from('/contacts')->post('/feedback', [
+            'name' => 'Telegram Test',
+            'phone' => '+380501234567',
+            'email' => 'telegram@example.com',
+            'message' => 'Please call me about team training.',
+        ])->assertRedirect('/contacts')->assertSessionHas('success');
+
+        $this->assertDatabaseHas('feedback_messages', ['email' => 'telegram@example.com']);
+        Http::assertSent(fn ($request) => str_ends_with($request->url(), '/sendMessage')
+            && $request['chat_id'] === '123456'
+            && str_contains($request['text'], 'telegram@example.com'));
+    }
+
+    public function test_contact_request_is_kept_if_telegram_delivery_fails(): void
+    {
+        config(['services.telegram.bot_token' => 'test-bot-token', 'services.telegram.chat_id' => '123456']);
+        Http::fake(['https://api.telegram.org/*' => Http::response(['ok' => false], 500)]);
+
+        $this->from('/contacts')->post('/feedback', [
+            'name' => 'Telegram Failure Test',
+            'phone' => '+380501234567',
+            'email' => 'telegram-failure@example.com',
+            'message' => 'Please call me.',
+        ])->assertRedirect('/contacts')->assertSessionHas('success');
+
+        $this->assertDatabaseHas('feedback_messages', ['email' => 'telegram-failure@example.com']);
     }
 
     public function test_contact_page_remains_usable_without_local_turnstile_keys(): void
@@ -101,7 +151,9 @@ class ExampleTest extends TestCase
         ])->assertRedirect('/contacts')->assertSessionHas('success');
 
         $this->assertDatabaseHas('feedback_messages', ['email' => 'verified@example.com']);
-        Http::assertSent(fn ($request) => $request['secret'] === 'test-secret' && $request['response'] === 'test-token');
+        Http::assertSent(fn ($request) => str_contains($request->url(), '/turnstile/v0/siteverify')
+            && $request['secret'] === 'test-secret'
+            && $request['response'] === 'test-token');
     }
 
     public function test_invalid_turnstile_response_does_not_save_a_contact_request(): void
@@ -132,5 +184,12 @@ class ExampleTest extends TestCase
     public function test_unknown_pages_use_the_branded_not_found_screen(): void
     {
         $this->get('/missing-page-for-test')->assertNotFound()->assertSee('Сторінку не знайдено');
+    }
+
+    public function test_non_admin_user_cannot_open_admin_panel(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/admin/feedback-messages')->assertForbidden();
     }
 }

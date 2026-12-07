@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Entry;
 use App\Models\Page;
 
 class PageController extends Controller
@@ -9,6 +10,10 @@ class PageController extends Controller
     public function show(string $slug)
     {
         $page = Page::where('slug', $slug)->where('is_active', true)->first();
+
+        if (! $page && Entry::where('type', 'article')->where('slug', $slug)->exists()) {
+            return redirect()->route('articles.show', $slug, 301);
+        }
 
         if (! $page) {
             $fallbackPages = [
@@ -24,6 +29,10 @@ class PageController extends Controller
             $page = new Page(['name' => $name, 'caption' => $caption, 'body' => null]);
         }
 
-        return view('frontend.page', compact('page'));
+        $articles = $slug === 'corporate-trainings'
+            ? Entry::where('type', 'article')->orderBy('category')->orderBy('sort_order')->get()
+            : collect();
+
+        return view('frontend.page', compact('page', 'articles'));
     }
 }

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\FeedbackMessage;
-use Illuminate\Support\Facades\Http;
+use App\Services\FeedbackEmailNotifier;
+use App\Services\TelegramFeedbackNotifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class FeedbackController extends Controller
@@ -26,14 +28,15 @@ class FeedbackController extends Controller
 
         $siteKey = config('services.turnstile.site_key');
         $secretKey = config('services.turnstile.secret_key');
+        $turnstileConfigured = filled($siteKey) && filled($secretKey);
 
-        if (app()->environment('production') && (blank($siteKey) || blank($secretKey))) {
+        if (app()->environment('production') && ! $turnstileConfigured) {
             Log::error('Turnstile is not configured; contact form submissions are disabled.');
 
             return back()->withErrors(['message' => 'Форма тимчасово недоступна. Спробуйте зв’язатися телефоном або електронною поштою.'])->withInput();
         }
 
-        if (filled($secretKey)) {
+        if ($turnstileConfigured) {
             $token = $request->input('cf-turnstile-response');
 
             if (blank($token)) {
@@ -59,10 +62,13 @@ class FeedbackController extends Controller
             }
         }
 
-        FeedbackMessage::create([
+        $feedback = FeedbackMessage::create([
             ...$validated,
             'ip' => $request->ip(),
         ]);
+
+        app(TelegramFeedbackNotifier::class)->send($feedback);
+        app(FeedbackEmailNotifier::class)->send($feedback);
 
         return back()->with('success', 'Повідомлення успішно надіслано.');
     }

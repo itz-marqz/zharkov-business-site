@@ -3,15 +3,12 @@
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ReviewResource\Pages;
-use App\Filament\Admin\Resources\ReviewResource\RelationManagers;
 use App\Models\Review;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ReviewResource extends Resource
 {
@@ -24,19 +21,21 @@ class ReviewResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('author_name')
-                    ->label('Ім’я автора')
+                    ->label('Ім\'я автора')
                     ->required(),
-                Forms\Components\TextInput::make('author_title')
-                    ->label('Посада / компанія'),
-                Forms\Components\Textarea::make('content')
-                    ->label('Текст відгуку')
-                    ->required()
-                    ->columnSpanFull(),
                 Forms\Components\FileUpload::make('avatar')
                     ->label('Фото автора')
                     ->image()
                     ->disk('public')
                     ->directory('reviews'),
+                Forms\Components\TextInput::make('source_image')
+                    ->label('Скан відгуку — шлях у public/')
+                    ->placeholder('frontend/img/reviews/muk-testimonial.jpg')
+                    ->helperText('Для другого аркуша використайте наступне поле. Файл має бути у папці public.'),
+                Forms\Components\TextInput::make('source_image_2')
+                    ->label('Другий аркуш скану — шлях у public/'),
+                Forms\Components\TextInput::make('source_caption')
+                    ->label('Підпис до скану'),
                 Forms\Components\TextInput::make('rating')
                     ->label('Оцінка')
                     ->required()
@@ -47,6 +46,36 @@ class ReviewResource extends Resource
                 Forms\Components\Toggle::make('is_published')
                     ->label('Опублікувати')
                     ->required(),
+
+                Forms\Components\Tabs::make('Переклади')
+                    ->columnSpanFull()
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('🇺🇦 Українська')
+                            ->schema([
+                                Forms\Components\TextInput::make('author_title')
+                                    ->label('Посада / компанія (UK)'),
+                                Forms\Components\Textarea::make('content')
+                                    ->label('Текст відгуку (UK)')
+                                    ->required()
+                                    ->columnSpanFull(),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇷🇺 Русский')
+                            ->schema([
+                                Forms\Components\TextInput::make('author_title_ru')
+                                    ->label('Должность / компания (RU)'),
+                                Forms\Components\Textarea::make('content_ru')
+                                    ->label('Текст отзыва (RU)')
+                                    ->columnSpanFull(),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇬🇧 English')
+                            ->schema([
+                                Forms\Components\TextInput::make('author_title_en')
+                                    ->label('Position / company (EN)'),
+                                Forms\Components\Textarea::make('content_en')
+                                    ->label('Review text (EN)')
+                                    ->columnSpanFull(),
+                            ]),
+                    ]),
             ]);
     }
 
@@ -90,9 +119,7 @@ class ReviewResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

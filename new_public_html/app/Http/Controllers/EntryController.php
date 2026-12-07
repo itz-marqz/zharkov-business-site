@@ -30,11 +30,29 @@ class EntryController extends Controller
         return $this->index('case');
     }
 
+    public function articles()
+    {
+        $entries = Entry::where('type', 'article')
+            ->orderBy('category')
+            ->orderBy('sort_order')
+            ->get();
+        $type = 'article';
+
+        return view('frontend.case_list', compact('entries', 'type'));
+    }
+
     public function show(string $slug)
     {
         $entry = Entry::where('slug', $slug)->firstOrFail();
 
-        return view('frontend.case_page', compact('entry'));
+        $route = match ($entry->type) {
+            'article' => 'articles.show',
+            'event' => 'events.show',
+            'case' => 'cases.show',
+            default => abort(404),
+        };
+
+        return redirect()->route($route, $entry->slug, 301);
     }
 
     public function showEvent(string $slug)
@@ -47,6 +65,13 @@ class EntryController extends Controller
     public function showCase(string $slug)
     {
         $entry = Entry::where('slug', $slug)->where('type', 'case')->firstOrFail();
+
+        return view('frontend.case_page', compact('entry'));
+    }
+
+    public function showArticle(string $slug)
+    {
+        $entry = Entry::where('slug', $slug)->where('type', 'article')->firstOrFail();
 
         return view('frontend.case_page', compact('entry'));
     }

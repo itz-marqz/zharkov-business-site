@@ -3,15 +3,12 @@
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\SliderResource\Pages;
-use App\Filament\Admin\Resources\SliderResource\RelationManagers;
 use App\Models\Slider;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class SliderResource extends Resource
 {
@@ -23,26 +20,16 @@ class SliderResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('title')
-                    ->label('Заголовок')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\Textarea::make('subtitle')
-                    ->label('Короткий опис')
-                    ->rows(3)
-                    ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image')
                     ->label('Зображення')
                     ->image()
                     ->disk('public')
-                    ->directory('slides')
-                    ->imageEditor()
-                    ->helperText('Горизонтальне фото або обкладинка, бажано від 1600 × 1000 px.')
-                    ->required(),
+                    ->directory('sliders')
+                    ->required()
+                    ->columnSpanFull(),
                 Forms\Components\TextInput::make('link')
-                    ->label('Посилання кнопки')
-                    ->maxLength(255)
-                    ->helperText('Наприклад: https://example.com або /contacts. Залиште порожнім, якщо кнопка не потрібна.'),
+                    ->label('Посилання')
+                    ->helperText('Необов\'язково. Залиште порожнім, якщо кнопка не потрібна.'),
                 Forms\Components\TextInput::make('sort_order')
                     ->label('Порядок показу')
                     ->required()
@@ -51,6 +38,32 @@ class SliderResource extends Resource
                 Forms\Components\Toggle::make('is_active')
                     ->label('Показувати на сайті')
                     ->required(),
+
+                Forms\Components\Tabs::make('Переклади')
+                    ->columnSpanFull()
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('🇺🇦 Українська')
+                            ->schema([
+                                Forms\Components\TextInput::make('title')
+                                    ->label('Заголовок (UK)'),
+                                Forms\Components\TextInput::make('subtitle')
+                                    ->label('Підзаголовок (UK)'),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇷🇺 Русский')
+                            ->schema([
+                                Forms\Components\TextInput::make('title_ru')
+                                    ->label('Заголовок (RU)'),
+                                Forms\Components\TextInput::make('subtitle_ru')
+                                    ->label('Подзаголовок (RU)'),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇬🇧 English')
+                            ->schema([
+                                Forms\Components\TextInput::make('title_en')
+                                    ->label('Title (EN)'),
+                                Forms\Components\TextInput::make('subtitle_en')
+                                    ->label('Subtitle (EN)'),
+                            ]),
+                    ]),
             ]);
     }
 
@@ -96,9 +109,7 @@ class SliderResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

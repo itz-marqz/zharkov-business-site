@@ -3,15 +3,12 @@
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\EntryResource\Pages;
-use App\Filament\Admin\Resources\EntryResource\RelationManagers;
 use App\Models\Entry;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Str;
 use Filament\Forms\Set;
 use Filament\Forms\Get;
@@ -28,26 +25,14 @@ class EntryResource extends Resource
             ->schema([
                 Forms\Components\Select::make('type')
                     ->label('Тип матеріалу')
-                    ->options(['event' => 'Захід', 'case' => 'Кейс'])
+                    ->options(['event' => 'Захід', 'case' => 'Кейс', 'article' => 'Стаття'])
                     ->native(false)
-                    ->required(),
-                Forms\Components\TextInput::make('title')
-                    ->label('Назва')
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state ?? '')))
                     ->required(),
                 Forms\Components\TextInput::make('slug')
                     ->label('Адреса сторінки')
                     ->helperText('Латиницею, без пробілів. Заповнюється з назви автоматично.')
                     ->required()
                     ->unique(ignoreRecord: true),
-                Forms\Components\Textarea::make('preview_body')
-                    ->label('Короткий опис')
-                    ->rows(3)
-                    ->columnSpanFull(),
-                Forms\Components\RichEditor::make('body')
-                    ->label('Повний матеріал')
-                    ->columnSpanFull(),
                 Forms\Components\Toggle::make('on_main')
                     ->label('Показувати на головній')
                     ->required(),
@@ -65,6 +50,50 @@ class EntryResource extends Resource
                     ->imageEditor()
                     ->helperText('Перше фото використовується як обкладинка.')
                     ->columnSpanFull(),
+
+                Forms\Components\Tabs::make('Переклади')
+                    ->columnSpanFull()
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('🇺🇦 Українська')
+                            ->schema([
+                                Forms\Components\TextInput::make('title')
+                                    ->label('Назва (UK)')
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state ?? '')))
+                                    ->required(),
+                                Forms\Components\Textarea::make('preview_body')
+                                    ->label('Короткий опис (UK)')
+                                    ->rows(3)
+                                    ->columnSpanFull(),
+                                Forms\Components\RichEditor::make('body')
+                                    ->label('Повний матеріал (UK)')
+                                    ->columnSpanFull(),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇷🇺 Русский')
+                            ->schema([
+                                Forms\Components\TextInput::make('title_ru')
+                                    ->label('Название (RU)'),
+                                Forms\Components\Textarea::make('preview_body_ru')
+                                    ->label('Краткое описание (RU)')
+                                    ->rows(3)
+                                    ->columnSpanFull(),
+                                Forms\Components\RichEditor::make('body_ru')
+                                    ->label('Полный материал (RU)')
+                                    ->columnSpanFull(),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇬🇧 English')
+                            ->schema([
+                                Forms\Components\TextInput::make('title_en')
+                                    ->label('Title (EN)'),
+                                Forms\Components\Textarea::make('preview_body_en')
+                                    ->label('Short description (EN)')
+                                    ->rows(3)
+                                    ->columnSpanFull(),
+                                Forms\Components\RichEditor::make('body_en')
+                                    ->label('Full content (EN)')
+                                    ->columnSpanFull(),
+                            ]),
+                    ]),
             ]);
     }
 
@@ -74,7 +103,12 @@ class EntryResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('type')
                     ->label('Тип')
-                    ->formatStateUsing(fn (string $state): string => $state === 'event' ? 'Захід' : 'Кейс')
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'event' => 'Захід',
+                        'case' => 'Кейс',
+                        'article' => 'Стаття',
+                        default => $state,
+                    })
                     ->searchable(),
                 Tables\Columns\TextColumn::make('title')
                     ->label('Назва')
@@ -110,9 +144,7 @@ class EntryResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

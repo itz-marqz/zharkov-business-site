@@ -3,15 +3,12 @@
 namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ContentBlockResource\Pages;
-use App\Filament\Admin\Resources\ContentBlockResource\RelationManagers;
 use App\Models\ContentBlock;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ContentBlockResource extends Resource
 {
@@ -24,10 +21,37 @@ class ContentBlockResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('key')
-                    ->required(),
-                Forms\Components\TextInput::make('title'),
-                Forms\Components\Textarea::make('content')
-                    ->columnSpanFull(),
+                    ->required()
+                    ->unique(ignoreRecord: true),
+
+                Forms\Components\Tabs::make('Переклади')
+                    ->columnSpanFull()
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('🇺🇦 Українська')
+                            ->schema([
+                                Forms\Components\TextInput::make('title')
+                                    ->label('Заголовок (UK)'),
+                                Forms\Components\Textarea::make('content')
+                                    ->label('Вміст (UK)')
+                                    ->columnSpanFull(),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇷🇺 Русский')
+                            ->schema([
+                                Forms\Components\TextInput::make('title_ru')
+                                    ->label('Заголовок (RU)'),
+                                Forms\Components\Textarea::make('content_ru')
+                                    ->label('Содержимое (RU)')
+                                    ->columnSpanFull(),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('🇬🇧 English')
+                            ->schema([
+                                Forms\Components\TextInput::make('title_en')
+                                    ->label('Title (EN)'),
+                                Forms\Components\Textarea::make('content_en')
+                                    ->label('Content (EN)')
+                                    ->columnSpanFull(),
+                            ]),
+                    ]),
             ]);
     }
 
@@ -63,9 +87,7 @@ class ContentBlockResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

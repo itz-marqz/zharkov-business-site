@@ -3,15 +3,12 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\EntryResource\Pages;
-use App\Filament\Resources\EntryResource\RelationManagers;
 use App\Models\Entry;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class EntryResource extends Resource
 {
@@ -23,8 +20,19 @@ class EntryResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('type')
+                Forms\Components\Select::make('type')
+                    ->options(['event' => 'Захід', 'case' => 'Кейс', 'article' => 'Стаття'])
                     ->required(),
+                Forms\Components\Select::make('category')
+                    ->options([
+                        'management' => 'Менеджмент',
+                        'sales_communication' => 'Продажі. Переговори. Комунікація',
+                    ])
+                    ->visible(fn (Forms\Get $get): bool => $get('type') === 'article'),
+                Forms\Components\TextInput::make('sort_order')
+                    ->numeric()
+                    ->default(0)
+                    ->visible(fn (Forms\Get $get): bool => $get('type') === 'article'),
                 Forms\Components\TextInput::make('title')
                     ->required(),
                 Forms\Components\TextInput::make('slug')
@@ -46,6 +54,8 @@ class EntryResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('type')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('category')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),

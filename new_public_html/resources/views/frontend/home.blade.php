@@ -173,17 +173,19 @@
                 <div><span class="eyebrow">{{ __('Кейси') }}</span><h2>{{ __('Результати, які можна показати') }}</h2></div>
                 <a class="link-arrow" href="{{ url('cases') }}">{{ __('Усі кейси') }} <svg class="icon"><use href="#i-arrow"/></svg></a>
             </div>
-            <div class="case-grid">
+            <div class="case-rows">
                 @foreach ($cases as $case)
                     @php $cover = $entryImage($case); @endphp
-                    <a class="case-card reveal @unless ($cover) case-card--plain @endunless" style="--d: {{ ($loop->index % 2) * 90 }}ms" href="{{ $caseUrl($case) }}">
-                        @if ($cover) <img class="case-card__img" src="{{ $cover }}" alt="" loading="lazy"> @endif
-                        <span class="case-card__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-                        <div class="case-card__body">
-                            <h3 class="case-card__title">{{ $case->translated('title') }}</h3>
-                            @if (filled($case->translated('preview_body') ?? null)) <p class="case-card__text clamp-2">{{ $plain($case->translated('preview_body'), 170) }}</p> @endif
-                        </div>
-                    </a>
+                    <div class="case-row-wrap reveal" style="--d: {{ $loop->index * 60 }}ms">
+                        <a class="case-row" href="{{ $caseUrl($case) }}">
+                            <span class="case-row__media" aria-hidden="true">@if ($cover)<img src="{{ $cover }}" alt="" loading="lazy">@endif</span>
+                            <div class="case-row__body">
+                                <h3 class="case-row__title">{{ $case->translated('title') }}</h3>
+                                @if (filled($case->translated('preview_body') ?? null)) <p class="case-row__text clamp-2">{{ $plain($case->translated('preview_body'), 170) }}</p> @endif
+                            </div>
+                            <span class="case-row__go">{{ __('Детальніше') }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                        </a>
+                    </div>
                 @endforeach
             </div>
         </div>

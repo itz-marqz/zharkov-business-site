@@ -27,6 +27,35 @@
         @if ($entries->count())
             @if ($isArticles)
                 @include('frontend.partials.article_catalog', ['entries' => $entries instanceof \Illuminate\Pagination\AbstractPaginator ? $entries->getCollection() : $entries])
+            @elseif (! $isEvents)
+            <div class="case-rows">
+                @foreach ($entries as $entry)
+                    @php
+                        $cover = $media(collect($entry->images ?? [])->first());
+                        $caseScans = [
+                            'geizer-organizatsiyna-diagnostyka' => 'geizer-case-document.jpg',
+                            'roshen-tsykl-biznes-treningiv' => 'roshen-case-document.jpeg',
+                            'klondaik-biznes-treningy' => 'klondaik-case-document.jpeg',
+                            'obolon-biznes-treningy' => 'obolon-case-document.jpeg',
+                        ];
+                        $scanUrl = isset($caseScans[$entry->slug]) ? asset('frontend/img/cases/'.$caseScans[$entry->slug]) : null;
+                    @endphp
+                    <div class="case-row-wrap">
+                        <a class="case-row" href="{{ route('cases.show', $entry->slug) }}">
+                            <span class="case-row__media" aria-hidden="true">@if ($cover)<img src="{{ $cover }}" alt="" loading="lazy">@endif</span>
+                            <div class="case-row__body">
+                                <h2 class="case-row__title">{{ $entry->translated('title') }}</h2>
+                                @if (filled($entry->translated('preview_body')))<p class="case-row__text clamp-3">{{ \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags($entry->translated('preview_body')))), 180) }}</p>@endif
+                            </div>
+                            <span class="case-row__go">{{ __('Детальніше') }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                        </a>
+                        @if ($scanUrl)
+                            <button type="button" class="case-scan-button case-row__scan" data-lightbox data-lightbox-src="{{ $scanUrl }}" data-lightbox-caption="{{ $entry->translated('title') }}" aria-label="{{ __('Переглянути скан: :title', ['title' => $entry->translated('title')]) }}">{{ __('Переглянути скан') }}</button>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+            <div class="mt-5">{{ $entries->links() }}</div>
             @else
             <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
                 @foreach ($entries as $entry)

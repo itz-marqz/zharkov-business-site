@@ -32,7 +32,7 @@
         <ul class="showcase__grid" id="clients-grid">
             @foreach ($clients as [$name, $category])
                 @php $hasLogo = isset($clientLogos[$name]) && file_exists(public_path('frontend/img/clients/'.$clientLogos[$name])); @endphp
-                <li class="showcase__tile" data-showcase-tile data-category="{{ $category }}">
+                <li class="showcase__tile" tabindex="0" data-showcase-tile data-category="{{ $category }}">
                     <div class="showcase__mark">
                         @if ($hasLogo)
                             <img src="{{ asset('frontend/img/clients/'.$clientLogos[$name]) }}" alt="" loading="lazy">

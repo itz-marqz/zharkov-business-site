@@ -49,14 +49,14 @@
     ];
     $clientLogos = [
         'Egersund Seafood'=>'egersund.png','ROSHEN'=>'roshen.png','ТАСКОМБАНК'=>'taskombank.png','PRO PHARMA'=>'propharma.png',
-        'Фармак'=>'farmak.png','Box'=>'box.png','SCANIA'=>'scania.png','Акордбанк'=>'akordbank.png',
-        'Astrapharm'=>'astrapharm.png','Pfizer'=>'pfizer.png','Balex Company'=>'balex.png','АЛЛО'=>'allo.png',
+        'Фармак'=>'farmak.svg','Box'=>'box.png','SCANIA'=>'scania.svg','Акордбанк'=>'akordbank.png',
+        'Astrapharm'=>'astrapharm.png','Pfizer'=>'pfizer.svg','Balex Company'=>'balex.png','АЛЛО'=>'allo.svg',
         'Universal Bank'=>'universalbank.png','Wörwag Pharma'=>'worwag.png','Оптима-Фарм'=>'optima.png','Карпатські мінеральні води'=>'karpatski.png',
-        'OKKO'=>'okko.png','ПУМБ'=>'pumb.png','Salutaris'=>'salutaris.png','БаДМ'=>'badm.png',
+        'OKKO'=>'okko.png','ПУМБ'=>'pumb.svg','Salutaris'=>'salutaris.png','БаДМ'=>'badm.png',
         'Нібулон'=>'nibulon.png','Рудь'=>'rud.png','Creditwest Bank'=>'creditwest.png','Vorwarts Pharma'=>'vorwarts.png',
-        'Дарниця'=>'darnytsia.png','New Products Group'=>'novi-produlty.png','Bayadera Group'=>'bayadera.png','OTP Bank'=>'otpbank.png',
+        'Дарниця'=>'darnytsia.png','New Products Group'=>'novi-produlty.png','Bayadera Group'=>'bayadera.png','OTP Bank'=>'otpbank.svg',
         'Johnson & Johnson'=>'jnj.png','Здоров’я'=>'zdorovya.png','Оболонь'=>'obolon.png','IRBIS'=>'irbis.png',
-        'ДТЕК'=>'dtek.png','Нафтогаз / Укртранснафта'=>'naftogaz.png','Novo Nordisk'=>'novonordisk.png','Case IH Agriculture'=>'caseih.png',
+        'ДТЕК'=>'dtek.svg','Нафтогаз / Укртранснафта'=>'naftogaz.png','Novo Nordisk'=>'novonordisk.png','Case IH Agriculture'=>'caseih.png',
         'Державний сектор України'=>'gov.png','Епіцентр'=>'epicentr.png','Оселя'=>'oselya.png','Spets Techno Export'=>'spets.png',
         'Organosyn'=>'organosyn.png',
     ];
